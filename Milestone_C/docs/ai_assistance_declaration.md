@@ -2,7 +2,7 @@
 
 The project rules require us to declare and verify any generative-AI assistance. This is what we used and how we checked it.
 
-**Tool:** Claude (Anthropic), used through the Claude desktop app during December 2026.
+**Tools:** Claude (Anthropic), used by the team during December 2026; ChatGPT, used by Youssef Mohammed Elbasosy to prepare his AWS contribution guide.
 
 **What the AI helped with**
 | Area | What the AI did | What we did |
@@ -24,7 +24,7 @@ The project rules require us to declare and verify any generative-AI assistance.
 | Member | Parts personally run / explained |
 |---|---|
 | Mohamed Essam Mohamed | TODO |
-| Youssef Mohammed Elbasosy | With ChatGPT assistance, I prepared and committed my AWS Compute and Networking contribution guide based on the existing repository files. I reviewed the documented network architecture, security configuration, and test descriptions. I have deployed the AWS resources or rerun the AWS network tests. |
+| Youssef Mohammed Elbasosy | Responsible for the AWS Compute and Networking area. Prepared the contribution guide and documented the VPC, public and private subnets, route tables, Internet Gateway, EC2, security groups, and network validation procedures. The team's network test results are documented in the project evidence.
 | Emadaldin Mohamed Emad Aref | TODO |
 | Mohamed Abdin Hegazy | TODO |
 | Mohamed Mosad | TODO |
