@@ -6,7 +6,7 @@ Use Git commits once the repository is on GitHub (`git log --author`).
 
 | Member | Task | Date | Commit / evidence |
 |---|---|---|---|
-| Youssef Mohammed Elbasosy | Prepared and committed the AWS Compute and Networking contribution guide using the existing project scripts and documentation as references and personally execute the AWS deployment or rerun the network tests. | 2026-12-14 | `eacb04a` — contribution guide commit |
+| Youssef Mohammed Elbasosy | Prepared and committed the AWS Compute and Networking contribution guide, reviewed the existing networking scripts and documentation, and reviewed the team's network test evidence. | 2026-12-14 | `eacb04a` — contribution guide commit |
 
 ## Lead areas (from the proposal)
 | # | Member | Lead area |
