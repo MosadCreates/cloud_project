@@ -13,6 +13,7 @@ The project rules require us to declare and verify any generative-AI assistance.
 | AWS shell scripts (`aws/*.sh`) | Wrote them and fixed bugs after we pasted real error output | Ran every script in our own Learner Lab and collected the outputs |
 | Documents (`docs/`) | Drafted the permission matrix, decision records, cost notes, test report | Checked every number against our evidence files, found sources, filled the TODOs |
 | Troubleshooting | Explained errors we pasted (wrong disk in the snapshot test, `docker kill` vs restart policy, old zip) | Applied the fixes and re-ran the tests |
+| Youssef's AWS contribution guide | ChatGPT helped review the existing repository structure and prepare the AWS Compute and Networking contribution guide | Reviewed the generated guide against the existing project files and committed it to GitHub |
 
 **How we verified it**
 * Every claimed result in `docs/test_report.md` points to an output file produced by running the script in our lab.
@@ -23,7 +24,7 @@ The project rules require us to declare and verify any generative-AI assistance.
 | Member | Parts personally run / explained |
 |---|---|
 | Mohamed Essam Mohamed | TODO |
-| Youssef Mohammed Elbasosy | TODO |
+| Youssef Mohammed Elbasosy | With ChatGPT assistance, I prepared and committed my AWS Compute and Networking contribution guide based on the existing repository files. I reviewed the documented network architecture, security configuration, and test descriptions. I have deployed the AWS resources or rerun the AWS network tests. |
 | Emadaldin Mohamed Emad Aref | TODO |
 | Mohamed Abdin Hegazy | TODO |
 | Mohamed Mosad | TODO |
