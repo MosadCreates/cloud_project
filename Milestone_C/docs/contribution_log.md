@@ -8,6 +8,8 @@ Use Git commits once the repository is on GitHub (`git log --author`).
 |---|---|---|---|
 | (example) Mohamed Mosad | Ran `07_cli_operations.sh` in CloudShell and checked the output | 2026-12-14 | `evidence/aws_cli_operations.txt` |
 
+| Youssef Mohammed Elbasosy | Prepared the AWS networking contribution guide and reviewed the existing networking scripts and documentation. AWS tests not personally rerun yet. | 2026-12-14 | "eacb04a" — contribution guide commit |
+
 ## Lead areas (from the proposal)
 | # | Member | Lead area |
 |---|---|---|
