@@ -1,0 +1,30 @@
+# AI-assistance declaration
+
+The project rules require us to declare and verify any generative-AI assistance. This is what we used and how we checked it.
+
+**Tool:** Claude (Anthropic), used through the Claude desktop app during December 2026.
+
+**What the AI helped with**
+| Area | What the AI did | What we did |
+|---|---|---|
+| Proposal (Milestone A) | Drafted the text, tables and the diagram script | Chose the topic, supplied names and IDs, reviewed the content |
+| Application code | Wrote the first version of the Flask app, `storage.py`, templates | Ran it locally, tested it, fixed bugs found |
+| Docker files | Wrote `Dockerfile`, `compose.yaml`, `.env.example` | Built and ran them, read the design notes |
+| AWS shell scripts (`aws/*.sh`) | Wrote them and fixed bugs after we pasted real error output | Ran every script in our own Learner Lab and collected the outputs |
+| Documents (`docs/`) | Drafted the permission matrix, decision records, cost notes, test report | Checked every number against our evidence files, found sources, filled the TODOs |
+| Troubleshooting | Explained errors we pasted (wrong disk in the snapshot test, `docker kill` vs restart policy, old zip) | Applied the fixes and re-ran the tests |
+
+**How we verified it**
+* Every claimed result in `docs/test_report.md` points to an output file produced by running the script in our lab.
+* Offline tests (moto) are labelled as code-logic checks only, not AWS results.
+* Prices are marked as estimates until confirmed in the AWS Pricing Calculator.
+* **TODO (each member):** write one sentence on which parts you personally ran and can explain.
+
+| Member | Parts personally run / explained |
+|---|---|
+| Mohamed Essam Mohamed | TODO |
+| Youssef Mohammed Elbasosy | TODO |
+| Emadaldin Mohamed Emad Aref | TODO |
+| Mohamed Abdin Hegazy | TODO |
+| Mohamed Mosad | TODO |
+| Youssef Hesham | TODO |
