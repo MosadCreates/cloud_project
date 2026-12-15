@@ -1,4 +1,4 @@
-# CSE363 Cloud Computing Project - Inventory Manager on AWS
+# Cloud Computing Project - Inventory Manager on AWS
 
 A small web application for a department store room (items with quantity, location and photo, low-stock report),
 containerized with Docker Compose and deployed on AWS (EC2, VPC, IAM role, EBS, S3) in the AWS Academy Learner Lab.

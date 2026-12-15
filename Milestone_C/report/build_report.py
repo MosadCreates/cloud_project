@@ -10,7 +10,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHOTS = os.path.join(HERE, "..", "evidence", "screenshots")
 COV = os.path.join(SHOTS, "for_submission_header_covered")
-OUT = os.path.join(HERE, "CSE363_Technical_Report.docx")
+OUT = os.path.join(HERE, "Technical_Report.docx")
 
 doc = Document()
 s = doc.sections[0]
@@ -101,7 +101,7 @@ def pagebreak():
 
 # footer page numbers
 fp = s.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = fp.add_run("CSE363 Cloud Computing Project - Technical report - page "); r.font.size = Pt(8)
+r = fp.add_run("Cloud Computing Project - Technical report - page "); r.font.size = Pt(8)
 for tag, txt in (("begin", None), (None, "PAGE"), ("end", None)):
     run = fp.add_run(); run.font.size = Pt(8)
     if tag:
@@ -112,7 +112,7 @@ for tag, txt in (("begin", None), (None, "PAGE"), ("end", None)):
 # ------------------------------------------------------------------ cover
 para("Alamein International University", bold=True, size=13, align=WD_ALIGN_PARAGRAPH.CENTER, before=40, after=0)
 para("Faculty of Computer Science & Engineering", size=11, align=WD_ALIGN_PARAGRAPH.CENTER, after=0)
-para("CSE363 Cloud Computing", size=11, align=WD_ALIGN_PARAGRAPH.CENTER, after=40)
+para("Cloud Computing", size=11, align=WD_ALIGN_PARAGRAPH.CENTER, after=40)
 para("Technical Report", bold=True, size=24, color="1F3B63", align=WD_ALIGN_PARAGRAPH.CENTER, after=6)
 para("Design, Deploy, Secure & Operate a Containerized Application on AWS", size=12, align=WD_ALIGN_PARAGRAPH.CENTER, after=26)
 para("Inventory Manager for a Small Department Store Room", bold=True, size=16, align=WD_ALIGN_PARAGRAPH.CENTER, after=30)
@@ -370,7 +370,7 @@ for ref in [
     "Docker, Building best practices. https://docs.docker.com/build/building/best-practices/",
     "Docker, Multi-stage builds. https://docs.docker.com/build/building/multi-stage/",
     "Docker, Start containers automatically (restart policies). https://docs.docker.com/engine/containers/start-containers-automatically/",
-    "CSE363 project description and the Learner Lab guides supplied by the course."]:
+    "The project description and the Learner Lab guides supplied by the course."]:
     p = para(ref, size=9, after=2)
     p.paragraph_format.left_indent = Cm(0.5)
 para("All links were opened on 2026-12-14. The cost figures in Section 6 come from the AWS Pricing Calculator (link in Section 6.1) and are estimates.", italic=True, size=8.5, before=4)
@@ -415,6 +415,6 @@ table([["File (evidence/)", "What it shows"],
        ["docker_image_comparison.txt", "Image size and build time comparison"],
        ["screenshots/", "Console and application screenshots (headers covered in for_submission_header_covered/)"]], [7.0, 10.0], size=8.5)
 
-doc.core_properties.title = "CSE363 Technical Report - Inventory Manager on AWS"
+doc.core_properties.title = "Technical Report - Inventory Manager on AWS"
 doc.save(OUT)
 print("saved", OUT)

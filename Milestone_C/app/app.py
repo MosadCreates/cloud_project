@@ -1,4 +1,4 @@
-"""Inventory Manager - CSE363 cloud project (Milestone C version).
+"""Inventory Manager - cloud project (Milestone C version).
 
 Small Flask app: staff add/update items (with a photo), managers search the
 stock and download a low-stock CSV report. Data lives in PostgreSQL.

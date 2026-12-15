@@ -1,4 +1,4 @@
-﻿from docx import Document
+from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
@@ -61,9 +61,9 @@ def table(rows, widths, bold_last=False):
             if i < len(rows) - 1: p.paragraph_format.keep_with_next = True
     return t
 
-para("CSE363 Cloud Computing Project - Milestone A: Proposal", size=9.5, color="444444", after=2)
+para("Cloud Computing Project - Milestone A: Proposal", size=9.5, color="444444", after=2)
 para("Inventory Manager for a Small Department Store Room on AWS", size=15, bold=True, after=2)
-para("Team: [Team name / number]  |  Section: [Section]  |  Submitted: Week 11", size=9.5, color="444444", after=4)
+para("Team number: 16  |  Submitted: Week 11", size=9.5, color="444444", after=4)
 
 h2("1. Problem statement")
 para("Many small departments and student clubs still keep their stock (cables, lab parts, stationery, spare devices) in an "
@@ -143,7 +143,7 @@ para("Every request needs a bearer token, each token maps to one user, and an in
      "The bonus needs a domain name and port 443 open, so we will ask the instructor before adding anything that could cost money. "
      "The core project does not depend on it.", before=2)
 
-doc.core_properties.title = "CSE363 Milestone A - Proposal"
+doc.core_properties.title = "Milestone A - Proposal"
 doc.save(OUT)
 print("ok")
 

@@ -1,4 +1,4 @@
-﻿from reportlab.lib.pagesizes import A4
+from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.lib import colors
@@ -97,11 +97,11 @@ def diagram():
 
 def build():
     doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=17*mm, rightMargin=17*mm, topMargin=14*mm, bottomMargin=13*mm,
-                            title="CSE363 Milestone A - Proposal", author="Team")
+                            title="Milestone A - Proposal", author="Team")
     s = []
-    s.append(P("CSE363 Cloud Computing Project - Milestone A: Proposal", sub))
+    s.append(P("Cloud Computing Project - Milestone A: Proposal", sub))
     s.append(P("Inventory Manager for a Small Department Store Room on AWS", h1))
-    s.append(P("Team: [Team name / number] &nbsp;|&nbsp; Section: [Section] &nbsp;|&nbsp; Submitted: Week 11", sub))
+    s.append(P("Team number: 16 &nbsp;|&nbsp; Submitted: Week 11", sub))
 
     s.append(P("1. Problem statement", h2))
     s.append(P("Many small departments and student clubs still keep their stock (cables, lab parts, stationery, spare devices) in an "
