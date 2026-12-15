@@ -13,7 +13,7 @@ The project rules require us to declare and verify any generative-AI assistance.
 | AWS shell scripts (`aws/*.sh`) | Wrote them and fixed bugs after we pasted real error output | Ran every script in our own Learner Lab and collected the outputs |
 | Documents (`docs/`) | Drafted the permission matrix, decision records, cost notes, test report | Checked every number against our evidence files, found sources, filled the TODOs |
 | Troubleshooting | Explained errors we pasted (wrong disk in the snapshot test, `docker kill` vs restart policy, old zip) | Applied the fixes and re-ran the tests |
-| Youssef's AWS contribution guide | ChatGPT helped review the existing repository structure and prepare the AWS Compute and Networking contribution guide | Reviewed the generated guide against the existing project files and committed it to GitHub |
+| Youssef's AWS contribution guide | ChatGPT helped review the repository structure and prepare the AWS contribution documentation | Checked the documentation against the project scripts and evidence files and committed the contribution guide to GitHub. |
 
 **How we verified it**
 * Every claimed result in `docs/test_report.md` points to an output file produced by running the script in our lab.
