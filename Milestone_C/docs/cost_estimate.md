@@ -1,28 +1,31 @@
 ﻿# Cost estimate and cleanup (R8)
 
-Region **us-east-1**, on-demand prices, USD. **All figures are estimates**, not measured bills: the Learner Lab hides the
-Billing and Cost Explorer pages. Prices come from the AWS pricing pages (EC2 https://aws.amazon.com/ec2/pricing/on-demand/,
-EBS https://aws.amazon.com/ebs/pricing/, S3 https://aws.amazon.com/s3/pricing/) and **must be re-checked in the AWS Pricing Calculator
-https://calculator.aws/ before submission** (add the saved calculator link here: `TODO`).
+Region **us-east-1**, on-demand prices, USD. The Learner Lab hides the Billing and Cost Explorer pages, so the cost table was built with the
+**AWS Pricing Calculator**, as the project file says. It is an **estimate**, not a measured bill.
 
-## Assumptions
-* About 60 hours of EC2 runtime in total over the project (several lab sessions of up to 4 hours).
-* One t3.micro instance, one 8 GB root volume and one 8 GB data volume (both gp3).
-* S3: under 1 GB of photos and reports; a few thousand requests.
-* Snapshots: a few, each small because snapshots are incremental and our data is small.
-* Small demo traffic, far below the free data-transfer allowance.
+* Saved estimate: https://calculator.aws/#/estimate?id=e466676870cdab4f59fbcfb2d8261b697da614e0
+* Export of the same estimate: `evidence/aws_pricing_calculator_estimate.csv`
+* Price pages for reference: EC2 https://aws.amazon.com/ec2/pricing/on-demand/, EBS https://aws.amazon.com/ebs/pricing/, S3 https://aws.amazon.com/s3/pricing/
 
-## Table
-| Item | Quantity | Estimated cost |
+## Assumptions (what we typed into the calculator)
+* EC2: one t3.micro, Linux, On-Demand, **60 hours per month** (several lab sessions of up to 4 hours).
+* EBS: one 8 GB gp3 root volume and one 8 GB gp3 data volume, both for **730 hours per month**, because a volume is billed for the whole month even when the instance is stopped.
+* Snapshot: one monthly snapshot of the data volume (1 GB changed). The calculator charges the first snapshot as the full 8 GB; our real snapshot was 118 MiB, so this line is an over-estimate.
+* S3 Standard: 1 GB, 1,000 PUT/POST/LIST requests, 5,000 GET requests.
+* Public IPv4: the calculator has no hours field, so we entered 0.082 in-use addresses (60 of 730 hours).
+* Data transfer out: about 1 GB per month, not entered because it is inside the free allowance (about $0).
+* The calculator's 12-month figure ($31.80) does not apply: the project lasts about one month.
+
+## Table (from the calculator)
+| Item | Calculator input | Monthly cost |
 |---|---|---|
-| EC2 t3.micro | 60 h x about $0.0104/h | $0.62 |
-| Root EBS gp3 | 8 GB x about $0.08/GB-month, about 1 month | $0.64 |
-| Data EBS gp3 | 8 GB, about 1 month | $0.64 |
-| EBS snapshots | about 2 GB stored x about $0.05/GB-month | $0.10 to $0.20 |
-| S3 storage and requests | under 1 GB | under $0.05 |
-| Public IPv4 address | 60 h x about $0.005/h | $0.30 |
-| Data transfer out | small | about $0 |
-| **Total** | | **about $2.5** |
+| EC2 t3.micro | On-Demand, Linux, 60 hours per month | $0.62 |
+| Root volume (EBS gp3) | 8 GB, 730 hours per month | $0.64 |
+| Data volume (EBS gp3) | 8 GB, 730 hours, plus a monthly snapshot (1 GB changed) | $1.06 |
+| S3 Standard | 1 GB, 1,000 PUT and 5,000 GET requests | $0.03 |
+| Public IPv4 address | 0.082 in-use addresses (60 of 730 hours) | $0.30 |
+| Data transfer out | about 1 GB, not entered | $0 |
+| **Total** | | **$2.65 per month** |
 
 ## Possible hidden charges
 | Risk | Why it costs | How we avoid it |

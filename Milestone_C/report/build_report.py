@@ -123,7 +123,7 @@ table([["#", "Team member", "ID", "Lead area"],
        ["4", "Mohamed Abdin Hegazy", "23101465", "Docker and deployment"],
        ["5", "Mohamed Mosad", "23101471", "Automation and cost"],
        ["6", "Youssef Hesham", "23101520", "Testing and documentation"]], [1, 6.2, 2.4, 6.2], size=9.5)
-para("Team number / section: [fill in]", align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
+para("Team number: 16", align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
 para("Repository: https://github.com/MosadCreates/cloud_project", align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
 para("Submission: Milestone C, Week 14 (December 2026)", align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
 pagebreak()
@@ -316,35 +316,39 @@ bullet(" our first crash test used docker kill, and the container was not restar
 h2("5.3 Limitations of our verification")
 bullet(" Offline tests with a fake S3 only check our code logic; the real S3 results come from the lab.")
 bullet(" The LabRole policy text could not be read, so the permission matrix is based on observed behaviour.")
-bullet(" Image build times were measured once on a laptop. Prices are estimates until checked in the AWS Pricing Calculator.")
+bullet(" Image build times were measured once on a laptop. Prices are estimates from the AWS Pricing Calculator, not measured bills.")
 
 # ------------------------------------------------------------------ 6 Cost etc
 h1("6. Cost, reflection and conclusion")
 h2("6.1 Cost estimate")
-para("Region us-east-1, on-demand, about 60 hours of EC2 in total. These are estimates from the AWS pricing pages (not measured bills, because the lab hides billing pages); they must be confirmed in the AWS Pricing Calculator [add saved calculator link]. "
+para("Region us-east-1, on-demand prices. The lab hides the billing pages, so we built the estimate in the AWS Pricing Calculator: "
+     "https://calculator.aws/#/estimate?id=e466676870cdab4f59fbcfb2d8261b697da614e0 (the export is in evidence/aws_pricing_calculator_estimate.csv). "
+     "It assumes about 60 hours of EC2 and a full month for the EBS volumes. It is an estimate, not a measured bill. "
      "The Learner Lab showed Used $0 of $50 on 2026-12-14 after all tests.", after=3, keep=True)
-table([["Item", "Assumption", "Estimated cost"],
-       ["EC2 t3.micro", "60 h x about $0.0104/h", "$0.62"],
-       ["Root EBS gp3", "8 GB, 1 month", "$0.64"],
-       ["Data EBS gp3", "8 GB, 1 month", "$0.64"],
-       ["EBS snapshots", "about 2 GB stored", "$0.10 - $0.20"],
-       ["S3 storage and requests", "under 1 GB", "under $0.05"],
-       ["Public IPv4 address", "60 h x about $0.005/h", "$0.30"],
-       ["Data transfer out", "small demo traffic", "about $0"],
-       ["Total", "", "about $2.5"]], [5.0, 7.0, 5.0], bold_last=True)
-para("Possible hidden charges: the public IPv4 address while the instance runs; EBS volumes of a stopped instance (billed while they exist); snapshots; every S3 object version; an idle Elastic IP; a NAT Gateway (not used); a forgotten restored volume "
+table([["Item", "Calculator input", "Monthly cost"],
+       ["EC2 t3.micro", "On-Demand, Linux, 60 hours per month", "$0.62"],
+       ["Root volume (EBS gp3)", "8 GB, 730 hours per month", "$0.64"],
+       ["Data volume (EBS gp3)", "8 GB, 730 hours, plus a monthly snapshot (1 GB changed)", "$1.06"],
+       ["S3 Standard", "1 GB, 1,000 PUT and 5,000 GET requests", "$0.03"],
+       ["Public IPv4 address", "0.082 in-use addresses (60 of 730 hours)", "$0.30"],
+       ["Data transfer out", "about 1 GB, not entered (inside the free allowance)", "$0"],
+       ["Total", "", "$2.65 per month"]], [4.2, 9.0, 3.8], bold_last=True)
+para("The calculator charges the first snapshot as a full 8 GB ($0.40); ours was 118 MiB, so that line is an over-estimate. EBS is billed for the whole month even while the instance is stopped. "
+     "The 12-month figure ($31.80) does not apply: the project lasts about one month.", after=3)
+para("Possible hidden charges: the public IPv4 address while the instance runs; EBS volumes of a stopped instance; snapshots; every S3 object version; an idle Elastic IP; a NAT Gateway; a forgotten restored volume "
      "(our script deletes it). We used no Elastic IP and no NAT Gateway.", after=3)
 h2("6.2 Cleanup")
 para("The script 99_cleanup.sh terminates the instance, deletes all volumes and snapshots tagged Project=inventory-mgr, empties the bucket including every version and delete marker, deletes the bucket and removes the network and key pair. "
-     "It prints what is left, and we then check the console. The version of the script that removes volumes, snapshots and the versioned bucket is run at the very end, after the evidence is collected; the result is recorded in docs/cost_estimate.md: [date and result to fill in].")
+     "It prints what is left, and we then check the console. The network and instance part of the script was tested on 2026-12-14 (the Milestone B run: the instance was terminated, then the key pair, security group, route tables, Internet Gateway, subnets and VPC were deleted, with no errors reported). "
+     "The version that also removes the EBS volumes, snapshots and the versioned bucket runs after the discussion, because it deletes the environment we demonstrate; its date and result will be recorded in docs/cost_estimate.md.")
 h2("6.3 What we learned")
-bullet(" A scripted deployment made the four-hour session limit harmless: after the instance restarted (new IP) the stack was running again without manual steps because the volume is mounted from /etc/fstab and the containers have a restart policy.")
+bullet(" A scripted deployment made the four-hour session limit harmless: after a restart (new IP) the stack came back by itself (volume mounted from /etc/fstab, restart policy).")
 bullet(" Real tests found five bugs that code reading did not (Section 5.2). A feature only counted when we had run it and kept the output.")
 bullet(" Docker details matter in operations: restart policies ignore manual stops, and the health check is what makes depends_on and monitoring meaningful.")
 bullet(" The private subnet without NAT is easy to build and easy to misunderstand: it isolates resources, but it also isolates them from installing anything.")
 h2("6.4 Future improvements")
-para("HTTPS with a reverse proxy; the database on its own instance or RDS; an Application Load Balancer and a second Availability Zone; scheduled snapshots with Data Lifecycle Manager; CloudWatch alarms; infrastructure as code (CloudFormation or Terraform); "
-     "a least-privilege role, which the lab does not allow us to create; and secrets in a secret store. The optional AI-agent/MCP extension was not implemented in this submission.")
+para("HTTPS with a reverse proxy; the database on its own instance or RDS; a load balancer and a second Availability Zone; scheduled snapshots; CloudWatch alarms; infrastructure as code; "
+     "a least-privilege role (the lab does not allow it); and a secret store. The optional AI-agent/MCP extension was not implemented.")
 h2("6.5 Conclusion")
 para("We delivered a working, reproducible application on EC2 with a custom VPC, an isolated database, persistent EBS storage with a tested snapshot restore, a private versioned S3 bucket with presigned access, a role instead of keys, "
      "two cooperating containers with health checks, and a set of scripts and tests with saved evidence for each requirement. The design is simple on purpose and we know its limits: one instance, one Availability Zone and plain HTTP.")
@@ -369,7 +373,7 @@ for ref in [
     "CSE363 project description and the Learner Lab guides supplied by the course."]:
     p = para(ref, size=9, after=2)
     p.paragraph_format.left_indent = Cm(0.5)
-para("All links were opened on 2026-12-14. The pricing figures in Section 6 are estimates taken from the pricing pages and are to be confirmed in the Pricing Calculator.", italic=True, size=8.5, before=4)
+para("All links were opened on 2026-12-14. The cost figures in Section 6 come from the AWS Pricing Calculator (link in Section 6.1) and are estimates.", italic=True, size=8.5, before=4)
 
 h1("Appendix A. Individual contribution table")
 para("Each member must record their own work here (member, task, date, commit or evidence), as required by the project file. The same table is kept in docs/contribution_log.md and in the Git history.", after=3)
