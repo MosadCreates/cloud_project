@@ -413,7 +413,7 @@ contrib = [
         ("Checked docs/test_report.md row by row (T1 to T8) against the evidence files, confirmed the five problems we fixed, and kept the test report, README and report consistent", "2026-12-16", "docs/test_report.md"),
         ("Prepared a small synthetic demo photo (under 3 MB) and rehearsed the live user workflow twice with a timer (staff1 adds an item with a photo, opens the photo, changes quantity, exports the CSV; manager1 has no Add item and still downloads the report)", "2026-12-16", "docs/demo_checklist.md; evidence/live_workflow_rehearsal_2026-12-16.txt"),
         ("Merged the six individual contribution files into docs/contribution_log.md (Appendix A) and docs/ai_assistance_declaration.md (Appendix C)", "2026-12-16", "docs/contributions/"),
-        ("Filled the cover (team number and section), rebuilt the technical report and re-exported it as PDF", "2026-12-16", "report/CSE363_Technical_Report.docx; report/CSE363_Technical_Report.pdf")]),
+        ("Checked the cover (team number: 16), rebuilt the technical report and re-exported it as PDF", "2026-12-16", "report/CSE363_Technical_Report.docx; report/CSE363_Technical_Report.pdf")]),
 ]
 for member, area, tasks in contrib:
     a_rows = [["Member", "Lead area", "Task", "Date", "Commit / evidence"]]

@@ -31,7 +31,7 @@ Use Git commits once the repository is on GitHub (`git log --author`).
 | Youssef Hesham (23101520) | Checked `docs/test_report.md` row by row (T1 to T8) against the evidence files, confirmed the five problems we fixed are described correctly, and kept the test report, README and report consistent | 2026-12-16 | `docs/test_report.md` |
 | Youssef Hesham (23101520) | Prepared a small synthetic demo photo (under 3 MB) and rehearsed the live user workflow twice with a timer: staff1 logs in, adds an item with a photo, opens the photo, changes the quantity, exports the low-stock CSV, then manager1 sees no Add item and can still download the report | 2026-12-16 | `docs/demo_checklist.md`; `evidence/live_workflow_rehearsal_2026-12-16.txt` |
 | Youssef Hesham (23101520) | Merged the six individual contribution files into `docs/contribution_log.md` (report Appendix A) and `docs/ai_assistance_declaration.md` (report Appendix C) | 2026-12-16 | `docs/contributions/` |
-| Youssef Hesham (23101520) | Filled the cover (team number and section), rebuilt the technical report and re-exported it as PDF | 2026-12-16 | `report/Technical_Report.docx`; `report/Technical_Report.pdf` |
+| Youssef Hesham (23101520) | Checked the cover (team number: 16), rebuilt the technical report and re-exported it as PDF | 2026-12-16 | `report/Technical_Report.docx`; `report/Technical_Report.pdf` |
 
 ## Lead areas (from the proposal)
 | # | Member | Lead area |
