@@ -11,6 +11,7 @@ Safety rules:
 """
 import asyncio
 import os
+import time
 
 import httpx
 from flask import Blueprint, render_template, request, session
@@ -23,6 +24,7 @@ MCP_URL = os.environ.get("MCP_URL", "http://mcp:8001/mcp")
 MODEL = os.environ.get("AGENT_MODEL", "gemini-3.5-flash-lite")
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 MAX_STEPS = 6
+FALLBACK_MODEL = "gemini-2.5-flash"
 
 SYSTEM = (
     "You are the assistant of a small store-room inventory system. Use the provided tools to answer. "
@@ -61,10 +63,19 @@ def call_llm(contents, tool_declarations):
         raise RuntimeError("GEMINI_API_KEY is not set on the server")
     body = {"systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": contents,
             "tools": [{"functionDeclarations": tool_declarations}]}
-    r = httpx.post(GEMINI_URL.format(model=MODEL), headers={"x-goog-api-key": key}, json=body, timeout=60)
-    if r.status_code != 200:
-        raise RuntimeError(f"the language model returned HTTP {r.status_code}: {r.text[:200]}")
-    return r.json()
+    # Busy/overloaded answers (429, 5xx) are temporary: retry a few times, then try the fallback model.
+    models = [MODEL] + [m for m in [os.environ.get("AGENT_FALLBACK_MODEL", FALLBACK_MODEL)] if m and m != MODEL]
+    last = ""
+    for model in models:
+        for attempt in range(3):
+            r = httpx.post(GEMINI_URL.format(model=model), headers={"x-goog-api-key": key}, json=body, timeout=60)
+            if r.status_code == 200:
+                return r.json()
+            last = f"the language model returned HTTP {r.status_code}: {r.text[:200]}"
+            if r.status_code not in (429, 500, 502, 503, 504):
+                raise RuntimeError(last)
+            time.sleep(1 + attempt)
+    raise RuntimeError(last)
 
 
 async def run_agent(token, prompt, llm=None):
