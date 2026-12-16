@@ -12,6 +12,5 @@ GitHub account: MosadCreates
 | Used the deployed application on EC2 (added items with photos, exported the report twice to create two S3 versions) and took the application and console screenshots (EC2, security group, VPC, subnets, route tables, EBS volume and snapshot, S3 versions, versioning, Block Public Access, lab credit) | 2026-12-14 | `evidence/screenshots/` (T1, T4 and R1 to R8 files) |
 | Created the GitHub repository and published the project to it | 2026-12-14 | commit `53edcd5` |
 
-## AI-assistance statement (one sentence)
-
+## AI-assistance statement 
 I personally ran the AWS scripts for Milestones B and C in my own Learner Lab (CloudShell), collected the evidence files and console screenshots and created the GitHub repository, and I can explain the AWS setup, the CLI report script, the cost table and the cleanup, while the scripts and documents were drafted with an AI assistant.
