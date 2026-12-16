@@ -12,9 +12,11 @@ source "$BONUS_AWS/lib.sh"
 DOMAIN="${MCP_DOMAIN:-team16-inventory.duckdns.org}"
 TOKENS_FILE="$BONUS_AWS/mcp_tokens.txt"
 
-read -rsp "Gemini API key (typing is hidden): " GEMINI; echo
-read -rsp "DuckDNS token (typing is hidden): " DUCK; echo
-[ -n "$GEMINI" ] && [ -n "$DUCK" ] || { echo "both values are required"; exit 1; }
+# Paste with Ctrl+Shift+V (or right-click > Paste); nothing is shown while pasting.
+# Instead of the values, only their LENGTH is printed so you can see the paste worked.
+GEMINI=""; DUCK=""
+while [ -z "$GEMINI" ]; do read -rsp "Gemini API key (hidden, paste then Enter): " GEMINI; echo; GEMINI="$(printf '%s' "$GEMINI" | tr -d '[:space:]')"; echo "  received ${#GEMINI} characters"; done
+while [ -z "$DUCK" ]; do read -rsp "DuckDNS token (hidden, paste then Enter): " DUCK; echo; DUCK="$(printf '%s' "$DUCK" | tr -d '[:space:]')"; echo "  received ${#DUCK} characters"; done
 
 if [ ! -f "$TOKENS_FILE" ]; then
   ( umask 077; printf 'staff1:%s\nmanager1:%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > "$TOKENS_FILE" )
