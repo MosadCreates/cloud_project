@@ -1,6 +1,6 @@
-# CSE363 - Canvas text submission (copy-ready)
+# Canvas text submission (copy-ready)
 
-**Team number / section:** Team 16 / Section: ________ (fill in your CSE363 section before pasting)
+**Team number / section:** Team 16 / Section: ________ (fill in your section before pasting)
 
 **Repository (Milestone C):** https://github.com/MosadCreates/cloud_project/tree/main/Milestone_C
 
@@ -19,7 +19,7 @@ and everything created, tested and removed with AWS CLI scripts. All data is syn
 6. Youssef Hesham (23101520) - Testing and documentation
 
 **Submitted files in `Milestone_C/`:**
-- `report/Technical_Report.docx` and `report/Technical_Report.pdf` (also `report/CSE363_Technical_Report.docx` / `.pdf`)
+- `report/Technical_Report.docx` and `report/Technical_Report.pdf`
 - `docs/` (test report T1 to T8, contribution log, AI-assistance declaration, IAM matrix, decision records, cost estimate)
 - `evidence/` (outputs of every test and console screenshots)
 - `app/`, `Dockerfile`, `compose.yaml`, `aws/` (scripts), `tests/` (test scripts), `README.md`
