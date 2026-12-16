@@ -1,6 +1,5 @@
 # Mohamed Mosad (23101471) - Automation and cost
 
-GitHub account: MosadCreates
 
 ## Contribution log
 
