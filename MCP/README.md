@@ -107,5 +107,7 @@ Keep the approval message from the teaching team with the submission.
 
 ## Limits (honest)
 The connector is offline between lab sessions (the instance stops and the IP changes). Free tiers have rate limits. Tokens are shared secrets per user:
-anyone holding one acts as that user until it is rotated (delete `mcp_tokens.txt`, run `02_set_secrets.sh` again). Only the AWS deployment and the
-three external clients remain to be run by the team; everything else was tested locally, including through a local HTTPS proxy.
+anyone holding one acts as that user until it is rotated (delete `mcp_tokens.txt`, run `02_set_secrets.sh` again). The deployment on AWS was run and tested from outside
+(`evidence/bonus_deployed_tests.txt`, 9 of 9), and the connector clients were checked with Claude and MCP Inspector (Codex hit its free usage limit; see the report).
+
+The full write-up is in `report/Bonus_Report.pdf` (source: `report/build_bonus_report.py`); it is separate from the Milestone C technical report.

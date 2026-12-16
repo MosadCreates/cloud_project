@@ -1,0 +1,13 @@
+Output of aws/05_bonus_tests.sh run in AWS CloudShell against the deployed server (copied from the terminal).
+== date 2026-12-16T13:20:04Z   endpoint https://team16-inventory.duckdns.org/mcp
+[PASS] web app health (through HTTPS when deployed)
+[PASS] MCP: request without token is rejected HTTP 401
+[PASS] MCP: wrong token is rejected HTTP 401
+[PASS] MCP: 4 tools are listed for the manager token check_stock list_low_stock search_items update_quantity
+[PASS] manager: search_items finds an item item id 1
+[PASS] manager: writing is refused (role check) True Error executing tool update_quantity: the manager role is not allowed to do this (HTTP 403)
+[PASS] staff: adding 1 works 12 -> 13
+[PASS] staff: removing 1 restores the quantity 13 -> 12
+[PASS] input validation: a huge removal is refused True Error executing tool update_quantity: delta must not be 0 and must be between -100000 and 100000 (HTTP 422)
+
+9 passed, 0 failed
