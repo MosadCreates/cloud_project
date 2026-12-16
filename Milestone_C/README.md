@@ -29,6 +29,7 @@ copy .env.example .env          # replace every CHANGE_ME value
 docker compose up -d --build
 docker compose ps               # both services become "healthy"
 python tests\vertical_slice.py  # 13 checks
+python tests\live_workflow_rehearsal.py  # optional: timed rehearsal of the live demo steps (7 steps x 2 runs)
 ```
 Open http://localhost:8080. Users: `staff1` (password `STAFF_PASSWORD` from `.env`), `manager1` (`MANAGER_PASSWORD`).
 Locally `STORAGE_BACKEND=local`, so photos are kept in a Docker volume. Stop with `docker compose down` (add `-v` to delete data).
@@ -85,7 +86,8 @@ Deletes the instance, volumes, snapshots, the S3 bucket with all its versions, a
 
 ## Status
 Core requirements R1-R8 have working evidence in `evidence/` (tests T1-T8, console screenshots), the architecture diagram and the
-technical report are in `report/`. Still open before the final submission: each member's rows in the contribution log and the AI declaration,
-the cost figures checked in the AWS Pricing Calculator (link to add in `docs/cost_estimate.md`), and the cleanup (`aws/99_cleanup.sh`),
-which is run after the demonstration and recorded in `docs/cost_estimate.md`.
+technical report are in `report/`. The six individual contribution files in `docs/contributions/` are merged into
+`docs/contribution_log.md` (report Appendix A) and `docs/ai_assistance_declaration.md` (report Appendix C), and the cover is filled.
+The cost figures are in the AWS Pricing Calculator (link in `docs/cost_estimate.md`). Still open after the demonstration: the cleanup
+(`aws/99_cleanup.sh`) and recording its date, result and final credit in `docs/cost_estimate.md` and report section 6.2.
 The optional AI-agent/MCP extension is **not implemented**.

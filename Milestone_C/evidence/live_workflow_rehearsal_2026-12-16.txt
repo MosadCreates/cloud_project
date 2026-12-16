@@ -1,0 +1,22 @@
+
+--- run 1 ---
+[PASS] 1 staff1 login http://localhost:8080/
+[PASS] 2 add item with photo http://localhost:8080/items/8
+[PASS] 3 photo link opens /photos/photos/6c4bc1c0d7314851b1ebd48b70a1b4e9.png
+[PASS] 4 quantity updated 6 -> 8 
+[PASS] 4 low-stock CSV downloads 
+[PASS] 5 manager1 has no Add item link http://localhost:8080/
+[PASS] 5 manager1 downloads the report 
+run 1: 7/7 steps passed in 0.5 s (limit 150 s)
+
+--- run 2 ---
+[PASS] 1 staff1 login http://localhost:8080/
+[PASS] 2 add item with photo http://localhost:8080/items/9
+[PASS] 3 photo link opens /photos/photos/c45a87bd04c94e1aa4204019789aeae3.png
+[PASS] 4 quantity updated 6 -> 8 
+[PASS] 4 low-stock CSV downloads 
+[PASS] 5 manager1 has no Add item link http://localhost:8080/
+[PASS] 5 manager1 downloads the report 
+run 2: 7/7 steps passed in 0.4 s (limit 150 s)
+
+2/2 timed runs passed within 150 s

@@ -7,7 +7,7 @@ over-removal rejected, CSV report, manager cannot write, DB port not published.
 """
 import http.cookiejar
 import re
-import socket
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -102,10 +102,19 @@ check("manager cannot add items (403)", s == 403, f"status={s}")
 s, _, final_url = Client().req("/items/1")
 check("anonymous redirected to login", final_url.endswith("/login"), final_url)
 
-# 6 database port must not be published to the host
-sock = socket.socket(); sock.settimeout(2)
-blocked = sock.connect_ex(("127.0.0.1", 5432)) != 0
-check("T6 database port 5432 not reachable from host", blocked)
+# 6 the Compose database service must not publish port 5432 to the host.
+# We inspect the db container's own port bindings instead of probing 127.0.0.1:5432,
+# because a developer PC may already run its own PostgreSQL on 5432 (not our container).
+proj = Path(__file__).resolve().parent.parent
+cid = subprocess.run(["docker", "compose", "ps", "-q", "db"], cwd=proj,
+                     capture_output=True, text=True).stdout.strip()
+bindings = ""
+if cid:
+    bindings = subprocess.run(["docker", "inspect", "--format", "{{json .HostConfig.PortBindings}}", cid],
+                              capture_output=True, text=True).stdout.strip()
+no_published_port = bool(cid) and "5432" not in bindings
+check("T6 database port 5432 not published by Compose", no_published_port,
+      f"db bindings={bindings or 'none'}")
 
 print(f"\n{sum(results)}/{len(results)} checks passed")
 sys.exit(0 if all(results) else 1)

@@ -68,7 +68,7 @@ def shade(cell, hexcol):
     tcPr.append(shd)
 
 
-def table(rows, widths, size=8.5, header=True, bold_last=False):
+def table(rows, widths, size=8.5, header=True, bold_last=False, keep=True):
     t = doc.add_table(rows=len(rows), cols=len(rows[0]))
     t.style = "Table Grid"; t.autofit = False; t.alignment = WD_TABLE_ALIGNMENT.CENTER
     for i, row in enumerate(rows):
@@ -79,7 +79,10 @@ def table(rows, widths, size=8.5, header=True, bold_last=False):
             r = p.add_run(str(txt)); r.font.size = Pt(size)
             if (header and i == 0) or (bold_last and i == len(rows) - 1): r.bold = True
             if header and i == 0: shade(c, "E4E9F1")
-            if i < len(rows) - 1: p.paragraph_format.keep_with_next = True
+            if keep and i < len(rows) - 1: p.paragraph_format.keep_with_next = True
+    if not keep and header:
+        trPr = t.rows[0]._tr.get_or_add_trPr()
+        th = OxmlElement("w:tblHeader"); th.set(qn("w:val"), "true"); trPr.append(th)
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
     return t
 
@@ -291,7 +294,7 @@ table([["Item", "Content"],
 
 # ------------------------------------------------------------------ 5 Verification
 h1("5. Verification and recovery")
-para("All tests were run on 2026-12-14 in the Learner Lab. Each has a goal, steps, expected and actual result in docs/test_report.md, with an output file in evidence/.", after=3)
+para("All AWS tests were run on 2026-12-14 in the Learner Lab; the local checks were re-run on 2026-12-16 before the discussion with the same 13 of 13 result. Each test has a goal, steps, expected and actual result in docs/test_report.md, with an output file in evidence/.", after=3)
 table([["Test", "What we checked", "Result", "Evidence"],
        ["T1 Reachability", "Add an item with a photo, view it, export the report on the EC2 endpoint; manager has no Add item", "Pass", "screenshots, network_tests"],
        ["T2 Containers", "Both services healthy, app connects to db:5432, logs visible", "Pass", "network_tests, persistence_and_failure"],
@@ -376,14 +379,47 @@ for ref in [
 para("All links were opened on 2026-12-14. The cost figures in Section 6 come from the AWS Pricing Calculator (link in Section 6.1) and are estimates.", italic=True, size=8.5, before=4)
 
 h1("Appendix A. Individual contribution table")
-para("Each member must record their own work here (member, task, date, commit or evidence), as required by the project file. The same table is kept in docs/contribution_log.md and in the Git history.", after=3)
-table([["Member", "Lead area", "Tasks done (fill in)", "Date", "Commit / evidence"],
-       ["Mohamed Essam Mohamed", "Solution architect / researcher", "TODO", "TODO", "TODO"],
-       ["Youssef Mohammed Elbasosy", "AWS compute and networking", "TODO", "TODO", "TODO"],
-       ["Emadaldin Mohamed Emad Aref", "Identity and storage", "TODO", "TODO", "TODO"],
-       ["Mohamed Abdin Hegazy", "Docker and deployment", "TODO", "TODO", "TODO"],
-       ["Mohamed Mosad", "Automation and cost", "TODO", "TODO", "TODO"],
-       ["Youssef Hesham", "Testing and documentation", "TODO", "TODO", "TODO"]], [4.0, 3.8, 4.4, 1.8, 3.0])
+para("Each member recorded their own work (member, task, date, commit or evidence), as required by the project file. "
+     "The rows below are merged from the six files in docs/contributions/; the same table is kept in docs/contribution_log.md and in the Git history.", after=3)
+contrib = [
+    ("Mohamed Essam Mohamed (21100810)", "Solution architect / researcher", [
+        ("Reviewed the architecture diagram and its six data flows against the deployment evidence", "2026-12-14", "report/architecture_diagram.png; evidence/aws_vpc_ec2.txt; evidence/network_tests.txt"),
+        ("Reviewed the three design decision records and checked their measured numbers against the evidence files", "2026-12-14", "docs/decisions/; evidence/docker_image_comparison.txt; evidence/ebs_snapshot_restore.txt; evidence/aws_cli_operations.txt"),
+        ("Integration review: compared the proposal with the built system (HTTPS on 443 not implemented) and checked the recovery risk of the database password stored in .env on the root disk", "2026-12-14", "compose.yaml; aws/05_deploy_app.sh")]),
+    ("Youssef Mohammed Elbasosy (23101518)", "AWS compute and networking", [
+        ("Prepared the AWS Compute and Networking contribution guide, documenting the VPC, public and private subnets, route tables, Internet Gateway, EC2 instance and security group configuration", "2026-12-15", "docs/contributions/youssef_mohammed_elbasosy.md"),
+        ("Documented the network validation procedures, including HTTP access, application-to-database connectivity, PostgreSQL exposure and SSH access restrictions", "2026-12-15", "aws/09_network_tests.sh; evidence/network_tests.txt"),
+        ("Updated his individual contribution record and AI-assistance declaration", "2026-12-15", "docs/contribution_log.md; docs/ai_assistance_declaration.md")]),
+    ("Emadaldin Mohamed Emad Aref (23101425)", "Identity and storage", [
+        ("Reviewed the IAM permission matrix for LabRole, the lab user, and the deployed app (drafted for the team), and can explain the least-privilege choices", "2026-12-14", "docs/iam_permission_matrix.md; evidence/iam_tests.txt; evidence/labrole_policy_denied.txt"),
+        ("Reviewed and practised the aws/08_iam_tests.sh flow: EC2 identity as assumed-role/LabRole, no access keys on the server, S3 list/put/get allowed, iam:CreateUser denied", "2026-12-14", "aws/08_iam_tests.sh; evidence/iam_tests.txt"),
+        ("Reviewed the EBS snapshot and restore flow: snapshot snap-0455300efccbaf4dd restored to a new volume, marker file and PostgreSQL files confirmed, restored volume deleted afterwards", "2026-12-14", "aws/06_snapshot_restore.sh; evidence/ebs_snapshot_restore.txt"),
+        ("Reviewed the S3 protection and sharing setup: versioning Enabled, Block Public Access On, two versions of reports/low-stock.csv, and 300 s presigned URLs from the app", "2026-12-14", "app/storage.py; evidence/aws_cli_operations.txt; evidence/offline_s3_logic_test.txt; evidence/screenshots/R5_*.png"),
+        ("Reviewed the live console evidence for EC2 Volumes, EC2 Snapshots, and S3 reports/ (with Show versions on) and can explain where each item is shown", "2026-12-14", "evidence/screenshots/R4_ebs_volume.png; R4_ebs_snapshot.png; R5_s3_versions.png")]),
+    ("Mohamed Abdin Hegazy (23101465)", "Docker and deployment", [
+        ("Reviewed, practised and can explain the multi-stage Dockerfile (slim base, non-root user, HEALTHCHECK), drafted with AI assistance", "2026-12-14", "Dockerfile; evidence/docker_image_comparison.txt (1630 / 254 / 258 MiB)"),
+        ("Reviewed, practised and can explain compose.yaml: app + db services, depends_on service_healthy, restart unless-stopped, database port not published, DB_DATA_PATH switch to the EBS bind mount; drafted with AI assistance", "2026-12-14", "compose.yaml; .env.example; .dockerignore"),
+        ("Reviewed, practised and can explain aws/05_deploy_app.sh: builds and starts the stack on EC2, creates .env on the server with random secrets; drafted with AI assistance", "2026-12-14", "aws/05_deploy_app.sh"),
+        ("Reviewed and rehearsed the persistence and failure test aws/10_persistence_and_failure.sh from the team's evidence (data survives container recreation, 7 items before and after)", "2026-12-14", "evidence/persistence_and_failure.txt"),
+        ("Reviewed and rehearsed the crash-restart test aws/11_crash_restart.sh from the team's evidence (kill -9 on the host PID, container returns healthy, RestartCount 0 to 1)", "2026-12-14", "aws/11_crash_restart.sh")]),
+    ("Mohamed Mosad (23101471)", "Automation and cost", [
+        ("Milestone B: created the VPC, subnets, security group and EC2 instance in his Learner Lab with aws/01_network_and_ec2.sh, listed them with aws/02_describe_evidence.sh, took the CloudShell screenshots, and removed everything with aws/99_cleanup.sh", "2026-12-14", "Milestone_B/evidence/aws_vpc_ec2.txt; Milestone_B/evidence/screenshots/B_cloudshell_*.png"),
+        ("Milestone C: built and deployed the final environment in his Learner Lab with aws/01_network_and_ec2.sh, aws/03_ebs_s3_setup.sh and aws/05_deploy_app.sh; re-ran 05_deploy_app.sh after finding that an old zip had been deployed", "2026-12-14", "evidence/aws_vpc_ec2.txt"),
+        ("Ran the test scripts in CloudShell and saved their output: 07_cli_operations.sh, 08_iam_tests.sh, 09_network_tests.sh, 06_snapshot_restore.sh (resumed after the first attempt mounted the wrong disk), 10_persistence_and_failure.sh, 11_crash_restart.sh, 12_stop_start_test.sh; reported each script error so it could be fixed", "2026-12-14", "evidence/aws_cli_operations.txt, iam_tests.txt, network_tests.txt, ebs_snapshot_restore.txt, persistence_and_failure.txt, crash_restart.txt, ec2_stop_start.txt"),
+        ("Used the deployed application on EC2 (added items with photos, exported the report twice to create two S3 versions) and took the application and console screenshots", "2026-12-14", "evidence/screenshots/ (T1, T4 and R1 to R8 files)"),
+        ("Created the GitHub repository and published the project to it", "2026-12-14", "commit 53edcd5")]),
+    ("Youssef Hesham (23101520)", "Testing and documentation", [
+        ("Started the local Compose stack and ran tests/vertical_slice.py: read every output line and confirmed 13 of 13 checks passed", "2026-12-16", "evidence/local_vertical_slice_test_rerun_2026-12-16.txt"),
+        ("Checked docs/test_report.md row by row (T1 to T8) against the evidence files, confirmed the five problems we fixed, and kept the test report, README and report consistent", "2026-12-16", "docs/test_report.md"),
+        ("Prepared a small synthetic demo photo (under 3 MB) and rehearsed the live user workflow twice with a timer (staff1 adds an item with a photo, opens the photo, changes quantity, exports the CSV; manager1 has no Add item and still downloads the report)", "2026-12-16", "docs/demo_checklist.md; evidence/live_workflow_rehearsal_2026-12-16.txt"),
+        ("Merged the six individual contribution files into docs/contribution_log.md (Appendix A) and docs/ai_assistance_declaration.md (Appendix C)", "2026-12-16", "docs/contributions/"),
+        ("Filled the cover (team number and section), rebuilt the technical report and re-exported it as PDF", "2026-12-16", "report/CSE363_Technical_Report.docx; report/CSE363_Technical_Report.pdf")]),
+]
+for member, area, tasks in contrib:
+    a_rows = [["Member", "Lead area", "Task", "Date", "Commit / evidence"]]
+    for task, date, ev in tasks:
+        a_rows.append([member, area, task, date, ev])
+    table(a_rows, [2.9, 2.4, 6.2, 1.5, 4.0], size=7.5, keep=False)
 
 h1("Appendix B. Key commands")
 table([["Purpose", "Command"],
@@ -399,12 +435,22 @@ table([["Purpose", "Command"],
 
 h1("Appendix C. AI-assistance declaration")
 para("We used Claude (Anthropic) as an assistant in this project, as allowed by the rules if declared. It helped to draft the proposal, the first version of the application code, the Docker files, the AWS shell scripts and the documents, and it explained errors that we pasted from our own lab runs. "
-     "We chose the topic, ran every script in our own Learner Lab, collected all the evidence, and checked each result in this report against the output files. The detailed table (who ran and can explain which part) is in docs/ai_assistance_declaration.md. "
-     "[Each member adds one sentence about the parts they personally ran and can explain.]", after=3)
+     "Youssef Mohammed Elbasosy used ChatGPT to help prepare his AWS contribution guide, and Youssef Hesham used the OpenCode coding assistant to help merge the contribution files and rebuild this report. "
+     "We chose the topic, ran every script in our own Learner Lab, collected all the evidence, and checked each result in this report against the output files. The detailed table is also in docs/ai_assistance_declaration.md. "
+     "Each member's one-sentence statement about the parts they personally ran and can explain:", after=3)
+table([["Member", "Parts personally run / explained"],
+       ["Mohamed Essam Mohamed", "I personally reviewed the architecture diagram, the three decision records and their evidence files (drafted with AI assistance), and I can explain the data flows, the public/private subnet choice, EBS vs S3 and the image build comparison."],
+       ["Youssef Mohammed Elbasosy", "Responsible for the AWS Compute and Networking area. Prepared the contribution guide and documented the VPC, public and private subnets, route tables, Internet Gateway, EC2, security groups, and network validation procedures. The team's network test results are documented in the project evidence."],
+       ["Emadaldin Mohamed Emad Aref", "I reviewed and practised the IAM, EBS snapshot/restore, and S3 versioning/presigned-URL flows using the team's lab evidence, and I can explain LabRole vs IAM users/access keys, least privilege, EBS vs S3, snapshot restore, and short-lived presigned URLs."],
+       ["Mohamed Abdin Hegazy", "The Dockerfile, compose.yaml and deployment script were drafted with AI assistance; I reviewed, practised and can explain the Dockerfile, compose.yaml, health checks, restart policy and the EBS bind mount, and I rehearsed the persistence and crash-restart tests from the team's evidence."],
+       ["Mohamed Mosad", "I personally ran the AWS scripts for Milestones B and C in my own Learner Lab (CloudShell), collected the evidence files and console screenshots and created the GitHub repository, and I can explain the AWS setup, the CLI report script, the cost table and the cleanup, while the scripts and documents were drafted with an AI assistant."],
+       ["Youssef Hesham", "I personally ran the local stack and the vertical-slice tests, verified the test report and the evidence files, rehearsed the live user workflow, and merged the team's contributions and rebuilt the report, and I can explain every row T1 to T8, the five problems we fixed, the live workflow steps and the document structure, while the documents and scripts were drafted with an AI assistant."]],
+      [3.6, 13.4], size=8, keep=False)
 
 h1("Appendix D. Evidence index")
 table([["File (evidence/)", "What it shows"],
-       ["local_vertical_slice_test.txt", "13/13 local checks of the application"],
+       ["local_vertical_slice_test.txt, local_vertical_slice_test_rerun_2026-12-16.txt", "13/13 local checks of the application (original run and the re-run before the discussion)"],
+       ["live_workflow_rehearsal_2026-12-16.txt", "Timed rehearsal of the five live demonstration steps, two runs, 7/7 steps each"],
        ["offline_s3_logic_test.txt", "6/6 offline checks of the S3 code (fake S3)"],
        ["aws_vpc_ec2.txt", "VPC, subnets, route tables (private one has only the local route), security group, instance"],
        ["aws_cli_operations.txt", "Reusable script output (T7), S3 versions, Block Public Access"],
