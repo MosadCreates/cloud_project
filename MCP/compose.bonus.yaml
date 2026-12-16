@@ -1,0 +1,58 @@
+# Optional AI-agent / MCP extension. Use it TOGETHER with the core file:
+#
+#   docker compose -f compose.yaml -f compose.bonus.yaml --profile edge up -d --build
+#
+# Without this file the core project runs exactly as before.
+# What it adds:
+#   app    -> same container, rebuilt with the agent libraries (BONUS=1), token API and /agent page switched on,
+#             and no longer published on the host (Caddy is the only door)
+#   mcp    -> the MCP server (internal port 8001, never published)
+#   caddy  -> HTTPS reverse proxy on ports 80/443 ("edge" profile): /mcp goes to the MCP server, the rest to the app
+services:
+  app:
+    build:
+      args:
+        BONUS: "1"
+    ports: !reset []
+    environment:
+      BONUS_ENABLED: "1"
+      API_TOKENS: ${API_TOKENS:?set API_TOKENS in .env}
+      MCP_URL: http://mcp:8001/mcp
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AGENT_MODEL: ${AGENT_MODEL:-gemini-3.5-flash-lite}
+
+  mcp:
+    build: ./mcp_server
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      APP_API_URL: http://app:8000
+      MCP_DOMAIN: ${MCP_DOMAIN:-}
+    networks: [backend]
+    # no "ports:" on purpose: only Caddy (same network) can reach it
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["edge"]
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+      mcp:
+        condition: service_healthy
+    environment:
+      MCP_DOMAIN: ${MCP_DOMAIN:?set MCP_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [backend]
+
+volumes:
+  caddy_data:
+  caddy_config:

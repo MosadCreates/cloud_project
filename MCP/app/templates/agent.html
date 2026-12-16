@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>AI assistant</h1>
+<p class="hint">Ask in plain words, for example: "Which items are low on stock?" or "How many Arduino boards do we have, and add 5 more". The assistant uses the same tools as the MCP server ({{ model }}).</p>
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Your request <input name="prompt" value="{{ prompt }}" maxlength="500" required autofocus></label>
+  <button>Ask</button>
+</form>
+{% if error %}<p class="flash">Could not answer: {{ error }}</p>{% endif %}
+{% if result %}
+<h2>Answer</h2>
+<div class="card"><p>{{ result.answer }}</p></div>
+<h2>What the agent did</h2>
+<p class="hint">Tools discovered from the MCP server: {{ result.tools | join(", ") }}</p>
+<table>
+  <tr><th>#</th><th>Tool</th><th>Arguments</th><th>Result</th></tr>
+  {% for s in result.steps %}
+  <tr><td>{{ loop.index }}</td><td>{{ s.tool }}</td><td>{{ s.args }}</td><td>{{ 'ERROR: ' if s.error }}{{ s.result }}</td></tr>
+  {% else %}
+  <tr><td colspan="4">No tool was needed.</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

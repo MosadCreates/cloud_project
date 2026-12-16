@@ -1,0 +1,25 @@
+﻿[PASS] MCP server health endpoint 
+[PASS] MCP: request without token is rejected (401) status=401
+[PASS] MCP: request with a wrong token is rejected (401) status=401
+[PASS] API: request without token is rejected (401) status=401
+[PASS] API: wrong token is rejected (401) 
+[PASS] API: a token belongs to one user and role {'role': 'staff', 'user': 'staff1'}
+[PASS] MCP: 4 tools are listed, each with description and typed schema ['check_stock', 'list_low_stock', 'search_items', 'update_quantity']
+[PASS] search_items finds the Arduino board 
+[PASS] check_stock returns the quantity qty=3
+[PASS] list_low_stock returns low items 
+[PASS] check_stock on an unknown id is a clear error Error executing tool check_stock: no item with id 99999999 (HTTP 404)
+[PASS] manager cannot change stock (role check) Error executing tool update_quantity: the manager role is not allowed to do this (HTTP 403
+[PASS] staff can add stock qty=5
+[PASS] staff can remove stock again 
+[PASS] removing more than the stock is refused (409) Error executing tool update_quantity: cannot remove more than the current stock (HTTP 409)
+[PASS] delta 0 is refused (422) 
+[PASS] huge delta is refused (422) 
+[PASS] unknown item is refused (404) 
+[PASS] wrong argument type is rejected by the typed schema 
+[PASS] agent discovered the tools from the MCP server (not hard-coded) 
+[PASS] agent finished a multi-step task (2 chained tool calls) ['search_items', 'check_stock']
+[PASS] agent acts with the user's own rights (manager write is refused) 
+[PASS] clean_schema keeps only keys the language model accepts 
+
+23/23 checks passed

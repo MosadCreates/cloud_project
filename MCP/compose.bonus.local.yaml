@@ -1,0 +1,9 @@
+# Local testing only (no HTTPS, no domain): publishes the app and the MCP server on localhost.
+#   docker compose -f compose.yaml -f compose.bonus.yaml -f compose.bonus.local.yaml up -d --build
+services:
+  app:
+    ports:
+      - "${APP_PORT:-8080}:8000"
+  mcp:
+    ports:
+      - "8001:8001"

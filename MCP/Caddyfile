@@ -1,0 +1,19 @@
+# HTTPS in front of everything. Caddy gets and renews the free certificate by itself
+# (Let's Encrypt) for the domain in MCP_DOMAIN, so the DNS name must point to this server
+# and ports 80 and 443 must be open in the security group.
+{$MCP_DOMAIN} {
+	encode zstd gzip
+
+	# the MCP endpoint: one path, Streamable HTTP, answers must not be buffered
+	@mcp path /mcp /mcp/*
+	handle @mcp {
+		reverse_proxy mcp:8001 {
+			flush_interval -1
+		}
+	}
+
+	# everything else is the normal web application
+	handle {
+		reverse_proxy app:8000
+	}
+}

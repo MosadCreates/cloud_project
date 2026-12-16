@@ -22,3 +22,6 @@ Milestone_C/evidence/screenshots/*.png
 
 # submission package and internal study guide are not pushed
 Submission/
+
+# bonus: MCP tokens created in CloudShell
+mcp_tokens.txt
