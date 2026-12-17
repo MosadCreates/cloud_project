@@ -1,10 +1,15 @@
 """Timed rehearsal of the live staff/manager workflow (standard library only).
 
 Usage:  python tests/live_workflow_rehearsal.py [base_url] [runs]
-Reads STAFF_PASSWORD / MANAGER_PASSWORD from .env (never prints them).
+Passwords are taken from the STAFF_PASSWORD / MANAGER_PASSWORD environment variables
+if they are set, otherwise from .env (never printed).
+Example for EC2 (PowerShell):
+  $env:STAFF_PASSWORD="..."; $env:MANAGER_PASSWORD="..."
+  python tests\\live_workflow_rehearsal.py http://<EC2 IP> 2
 Mirrors the five demonstration steps and prints PASS/FAIL plus elapsed seconds.
 """
 import http.cookiejar
+import os
 import re
 import sys
 import time
@@ -17,7 +22,14 @@ from pathlib import Path
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8080").rstrip("/")
 RUNS = int(sys.argv[2]) if len(sys.argv) > 2 else 2
 ROOT = Path(__file__).resolve().parent.parent
-env = dict(l.split("=", 1) for l in ROOT.joinpath(".env").read_text().split() if "=" in l)
+env_file = ROOT / ".env"
+env = dict(l.split("=", 1) for l in env_file.read_text().split() if "=" in l) if env_file.exists() else {}
+
+
+def secret(name):
+    return os.environ.get(name) or env[name]
+
+
 PHOTO = ROOT / "docs" / "demo_photo_synthetic.png"
 
 
@@ -64,7 +76,7 @@ def one_run(n):
     t0 = time.perf_counter()
     staff = Client()
     # Step 1: open the login page and log in as staff1
-    s, body, url = staff.login("staff1", env["STAFF_PASSWORD"])
+    s, body, url = staff.login("staff1", secret("STAFF_PASSWORD"))
     results.append(step("1 staff1 login", s == 200 and "Stock" in body, url))
     # Step 2: add an item with the demo photo
     name = f"Demo item {uuid.uuid4().hex[:6]}"
@@ -90,7 +102,7 @@ def one_run(n):
     # Step 5: log out, log in as manager1; no Add item link, report still works
     staff.req("/logout", {})
     mgr = Client()
-    s, body, url = mgr.login("manager1", env["MANAGER_PASSWORD"])
+    s, body, url = mgr.login("manager1", secret("MANAGER_PASSWORD"))
     no_add = "Add item" not in body
     results.append(step("5 manager1 has no Add item link", s == 200 and no_add, url))
     s, body, _ = mgr.req("/report/low-stock.csv")

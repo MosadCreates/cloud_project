@@ -26,6 +26,22 @@ questions about the tests (T1 to T8) and the five problems we fixed.
 
 Total: **2:30** maximum. Practise twice with a timer.
 
+## 2b. Automated rehearsal against the real EC2 endpoint
+
+From CloudShell (passwords stay in CloudShell; the script never prints them):
+
+```bash
+cd ~/cloud_project && git pull
+cd Milestone_C
+export STAFF_PASSWORD="$(grep '^staff1 password=' aws/app_logins.txt | cut -d= -f2)"
+export MANAGER_PASSWORD="$(grep '^manager1 password=' aws/app_logins.txt | cut -d= -f2)"
+python3 tests/live_workflow_rehearsal.py http://<EC2 IP> 2
+```
+
+Expected: two runs, `7/7 steps passed` each, each well under 150 seconds. This exercises the same five
+steps as the browser demo (login, add item with photo, open photo, change quantity, CSV, manager role)
+and leaves a few synthetic demo items in the database.
+
 ## 3. The one-line results to quote
 
 * `python tests\vertical_slice.py` -> **13 of 13 checks passed** (local stack).
