@@ -1,4 +1,4 @@
-# Inventory Manager - Cloud Computing Project (Milestone C)
+# Inventory Manager (Milestone C)
 
 Repository: https://github.com/MosadCreates/cloud_project (Milestone C is the `Milestone_C/` folder)
 

@@ -99,7 +99,7 @@ def build():
     doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=17*mm, rightMargin=17*mm, topMargin=14*mm, bottomMargin=13*mm,
                             title="Milestone A - Proposal", author="Team")
     s = []
-    s.append(P("Cloud Computing Project - Milestone A: Proposal", sub))
+    s.append(P("Milestone A: Proposal", sub))
     s.append(P("Inventory Manager for a Small Department Store Room on AWS", h1))
     s.append(P("Team number: 16 &nbsp;|&nbsp; Submitted: Week 11", sub))
 

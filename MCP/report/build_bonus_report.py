@@ -95,7 +95,7 @@ def picture(path, width, caption):
 para("Bonus Report", bold=True, size=26, align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
 para("AI agent and MCP server for the Inventory Manager", bold=True, size=15,
      align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
-para("Alamein International University - Cloud Computing - Team 16", size=11,
+para("Team 16", size=11,
      align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
 para("Optional extension. This document is separate from the Milestone C technical report, which is not changed.",
      italic=True, size=9.5, align=WD_ALIGN_PARAGRAPH.CENTER, after=8)

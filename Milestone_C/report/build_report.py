@@ -104,7 +104,7 @@ def pagebreak():
 
 # footer page numbers
 fp = s.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = fp.add_run("Cloud Computing Project - Technical report - page "); r.font.size = Pt(8)
+r = fp.add_run("Technical report - page "); r.font.size = Pt(8)
 for tag, txt in (("begin", None), (None, "PAGE"), ("end", None)):
     run = fp.add_run(); run.font.size = Pt(8)
     if tag:
@@ -113,10 +113,7 @@ for tag, txt in (("begin", None), (None, "PAGE"), ("end", None)):
         el = OxmlElement("w:instrText"); el.set(qn("xml:space"), "preserve"); el.text = txt; run._r.append(el)
 
 # ------------------------------------------------------------------ cover
-para("Alamein International University", bold=True, size=13, align=WD_ALIGN_PARAGRAPH.CENTER, before=40, after=0)
-para("Faculty of Computer Science & Engineering", size=11, align=WD_ALIGN_PARAGRAPH.CENTER, after=0)
-para("Cloud Computing", size=11, align=WD_ALIGN_PARAGRAPH.CENTER, after=40)
-para("Technical Report", bold=True, size=24, color="1F3B63", align=WD_ALIGN_PARAGRAPH.CENTER, after=6)
+para("Technical Report", bold=True, size=24, color="1F3B63", align=WD_ALIGN_PARAGRAPH.CENTER, before=70, after=6)
 para("Design, Deploy, Secure & Operate a Containerized Application on AWS", size=12, align=WD_ALIGN_PARAGRAPH.CENTER, after=26)
 para("Inventory Manager for a Small Department Store Room", bold=True, size=16, align=WD_ALIGN_PARAGRAPH.CENTER, after=30)
 table([["#", "Team member", "ID", "Lead area"],

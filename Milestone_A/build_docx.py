@@ -61,7 +61,7 @@ def table(rows, widths, bold_last=False):
             if i < len(rows) - 1: p.paragraph_format.keep_with_next = True
     return t
 
-para("Cloud Computing Project - Milestone A: Proposal", size=9.5, color="444444", after=2)
+para("Milestone A: Proposal", size=9.5, color="444444", after=2)
 para("Inventory Manager for a Small Department Store Room on AWS", size=15, bold=True, after=2)
 para("Team number: 16  |  Submitted: Week 11", size=9.5, color="444444", after=4)
 
