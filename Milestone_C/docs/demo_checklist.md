@@ -49,7 +49,7 @@ and leaves a few synthetic demo items in the database.
 * Low-stock CSV is stored at `reports/low-stock.csv`; each export adds an S3 **version**.
 * Photo and report links are **presigned** and expire after **300 s**.
 
-## 4. Questions I must be able to answer
+
 
 **T1 to T8 (docs/test_report.md)**
 | ID | One-sentence answer |
